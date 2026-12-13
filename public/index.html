@@ -5,53 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Movie Watchlist</title>
   <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&family=League+Gothic&display=swap" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header>
-    <h1>🎬 Movie Watchlist</h1>
-    <p>Keep a list of films to watch and rate the ones you have seen.</p>
+  <header class="marquee">
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="container marquee-inner">
+      <div class="marquee-title">
+        <h1>Movie <span>Watchlist</span></h1>
+        <p>Keep a list of films to watch and rate the ones you have seen.</p>
+      </div>
+      <dl class="stats">
+        <div><dt>Films</dt><dd id="stat-total">—</dd></div>
+        <div><dt>Watched</dt><dd id="stat-watched">—</dd></div>
+        <div class="accent"><dt>To watch</dt><dd id="stat-to-watch">—</dd></div>
+        <div><dt>Avg rating</dt><dd id="stat-avg">—</dd></div>
+      </dl>
+    </div>
+    <div class="bulbs" aria-hidden="true"></div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Add a movie</h2>
-      <form id="movie-form">
-        <label>Title <input name="title" required maxlength="100" placeholder="e.g. The Matrix" /></label>
-        <label>Year <input name="year" type="number" required min="1888" placeholder="1999" /></label>
-        <label>Genre <input name="genre" required placeholder="Sci-Fi" list="genre-options" /></label>
-        <datalist id="genre-options"></datalist>
-        <label class="checkbox"><input name="watched" type="checkbox" /> Watched</label>
-        <label>My rating (1–10) <input name="myRating" type="number" min="1" max="10" disabled /></label>
-        <button type="submit">Add movie</button>
-      </form>
-      <p id="form-message" class="message"></p>
-    </section>
-
-    <section class="card">
-      <div class="toolbar">
-        <h2>My movies <span id="count"></span></h2>
-        <label>Filter by genre
-          <select id="genre-filter"><option value="">All genres</option></select>
-        </label>
+  <main class="container layout">
+    <section class="movies" aria-labelledby="movies-title">
+      <div class="section-head">
+        <h2 id="movies-title">My movies</h2>
+        <span id="count" class="count"></span>
       </div>
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Title</th><th>Year</th><th>Genre</th><th>Status</th><th>My rating</th></tr>
-        </thead>
-        <tbody id="movie-list"></tbody>
-      </table>
+      <ul id="genre-filter" class="chips" aria-label="Filter by genre"></ul>
+      <ul id="movie-list" class="tickets" aria-label="Movies"></ul>
     </section>
 
-    <section class="card">
-      <h2>Find a movie by ID</h2>
-      <form id="find-form" class="inline">
-        <input name="movieId" type="number" min="1" required placeholder="ID" />
-        <button type="submit">Find</button>
-      </form>
-      <pre id="find-result"></pre>
-    </section>
+    <aside class="sidebar">
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add a movie</h2>
+        <form id="movie-form" class="form">
+          <label class="field">
+            <span class="label">Title</span>
+            <input name="title" required maxlength="100" placeholder="e.g. The Matrix" />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span class="label">Year</span>
+              <input name="year" type="number" required min="1888" placeholder="1999" />
+            </label>
+            <label class="field">
+              <span class="label">Genre</span>
+              <input name="genre" required placeholder="Sci-Fi" list="genre-options" />
+            </label>
+            <datalist id="genre-options"></datalist>
+          </div>
+          <label class="switch-row">
+            <span class="switch-text">
+              <span class="switch-title">Watched</span>
+              <span class="hint">Only watched films can be rated</span>
+            </span>
+            <input name="watched" type="checkbox" class="switch" />
+          </label>
+          <fieldset id="rating-field" class="rating" aria-labelledby="rating-label" disabled>
+            <div class="rating-head">
+              <span id="rating-label" class="label">My rating</span>
+              <span id="rating-hint" class="rating-hint">—</span>
+            </div>
+            <div class="rating-options">
+              <label><input type="radio" name="myRating" value="1" /><span>1</span></label>
+              <label><input type="radio" name="myRating" value="2" /><span>2</span></label>
+              <label><input type="radio" name="myRating" value="3" /><span>3</span></label>
+              <label><input type="radio" name="myRating" value="4" /><span>4</span></label>
+              <label><input type="radio" name="myRating" value="5" /><span>5</span></label>
+              <label><input type="radio" name="myRating" value="6" /><span>6</span></label>
+              <label><input type="radio" name="myRating" value="7" /><span>7</span></label>
+              <label><input type="radio" name="myRating" value="8" /><span>8</span></label>
+              <label><input type="radio" name="myRating" value="9" /><span>9</span></label>
+              <label><input type="radio" name="myRating" value="10" /><span>10</span></label>
+            </div>
+          </fieldset>
+          <button type="submit" class="btn btn-primary">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg>
+            <span>Add movie</span>
+          </button>
+        </form>
+        <p id="form-message" class="message" role="status"></p>
+      </section>
+
+      <section class="card" aria-labelledby="find-title">
+        <h2 id="find-title">Find a movie by ID</h2>
+        <form id="find-form" class="find-form">
+          <label class="field">
+            <span class="label">Movie ID</span>
+            <input name="movieId" type="number" min="1" required placeholder="ID" />
+          </label>
+          <button type="submit" class="btn btn-outline">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+            <span>Find</span>
+          </button>
+        </form>
+        <div id="find-result" class="result" hidden>
+          <div class="result-head">
+            <code>GET /api/movies/<span id="find-id"></span></code>
+            <span id="find-status" class="status-badge"></span>
+          </div>
+          <pre id="find-body" class="result-body"></pre>
+        </div>
+      </section>
+    </aside>
   </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Movie Watchlist · WT2 Assignment 1</span>
+      <span class="mono">Node.js built-in modules only</span>
+    </div>
+  </footer>
 
   <script src="/app.js"></script>
 </body>
