@@ -1,0 +1,16 @@
+{
+  "name": "movie-watchlist",
+  "version": "1.0.0",
+  "description": "WT2 Assignment 1: Movie Watchlist server on pure Node.js (no frameworks)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Bigali Abilkhayr, Nursultan Tashkenbayev, Sultankul Shyngys, Lopatkin Artem (SE-2507)",
+  "license": "MIT"
+}

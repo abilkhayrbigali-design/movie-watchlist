@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Watchlist</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎬 Movie Watchlist</h1>
+    <p>Keep a list of films to watch and rate the ones you have seen.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add a movie</h2>
+      <form id="movie-form">
+        <label>Title <input name="title" required maxlength="100" placeholder="e.g. The Matrix" /></label>
+        <label>Year <input name="year" type="number" required min="1888" placeholder="1999" /></label>
+        <label>Genre <input name="genre" required placeholder="Sci-Fi" list="genre-options" /></label>
+        <datalist id="genre-options"></datalist>
+        <label class="checkbox"><input name="watched" type="checkbox" /> Watched</label>
+        <label>My rating (1–10) <input name="myRating" type="number" min="1" max="10" disabled /></label>
+        <button type="submit">Add movie</button>
+      </form>
+      <p id="form-message" class="message"></p>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>My movies <span id="count"></span></h2>
+        <label>Filter by genre
+          <select id="genre-filter"><option value="">All genres</option></select>
+        </label>
+      </div>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Year</th><th>Genre</th><th>Status</th><th>My rating</th></tr>
+        </thead>
+        <tbody id="movie-list"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Find a movie by ID</h2>
+      <form id="find-form" class="inline">
+        <input name="movieId" type="number" min="1" required placeholder="ID" />
+        <button type="submit">Find</button>
+      </form>
+      <pre id="find-result"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

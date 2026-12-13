@@ -1,0 +1,14 @@
+[
+  { "id": 1, "title": "Inception", "year": 2010, "genre": "Sci-Fi", "myRating": 9, "watched": true },
+  { "id": 2, "title": "Interstellar", "year": 2014, "genre": "Sci-Fi", "myRating": 10, "watched": true },
+  { "id": 3, "title": "The Shawshank Redemption", "year": 1994, "genre": "Drama", "myRating": 10, "watched": true },
+  { "id": 4, "title": "Parasite", "year": 2019, "genre": "Thriller", "myRating": 8, "watched": true },
+  { "id": 5, "title": "Dune: Part Two", "year": 2024, "genre": "Sci-Fi", "myRating": null, "watched": false },
+  { "id": 6, "title": "The Grand Budapest Hotel", "year": 2014, "genre": "Comedy", "myRating": 7, "watched": true },
+  { "id": 7, "title": "Spirited Away", "year": 2001, "genre": "Animation", "myRating": null, "watched": false },
+  { "id": 8, "title": "Whiplash", "year": 2014, "genre": "Drama", "myRating": 9, "watched": true },
+  { "id": 9, "title": "Oppenheimer", "year": 2023, "genre": "Drama", "myRating": null, "watched": false },
+  { "id": 10, "title": "Get Out", "year": 2017, "genre": "Horror", "myRating": 7, "watched": true },
+  { "id": 11, "title": "Coco", "year": 2017, "genre": "Animation", "myRating": 8, "watched": true },
+  { "id": 12, "title": "Knives Out", "year": 2019, "genre": "Comedy", "myRating": null, "watched": false }
+]

@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #f4f5f7; color: #222; }
+header { background: #1f2937; color: #fff; padding: 20px 32px; }
+header h1 { margin: 0 0 4px; }
+header p { margin: 0; color: #cbd5e1; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
+.card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+h2 { margin-top: 0; font-size: 1.2rem; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+form.inline { display: flex; gap: 8px; }
+label { display: flex; flex-direction: column; font-size: .9rem; gap: 4px; }
+label.checkbox { flex-direction: row; align-items: center; gap: 6px; }
+input, select, button { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+button { background: #2563eb; color: #fff; border: none; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+th { background: #f9fafb; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: .8rem; }
+.badge.yes { background: #dcfce7; color: #166534; }
+.badge.no { background: #fef3c7; color: #92400e; }
+.message { min-height: 1.2em; margin: 10px 0 0; }
+.message.ok { color: #166534; }
+.message.error { color: #b91c1c; }
+pre { background: #f9fafb; padding: 12px; border-radius: 6px; min-height: 2em; white-space: pre-wrap; }
