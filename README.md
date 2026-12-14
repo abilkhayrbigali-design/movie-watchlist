@@ -25,11 +25,11 @@ movie-watchlist/
 │   ├── routes.js         routing: method + URL -> handler
 │   ├── storage.js        async read/write of data/movies.json
 │   ├── validation.js     checks data for POST
-│   ├── http-helpers.js   sendJson, sendError, readJsonBody, serveStatic
-│   └── logger.js         logs every request to terminal + logs/server.log
+│   ├── http-helpers.js   sendJson, sendError, sendNotFoundPage, readJsonBody, serveStatic
+│   └── logger.js         logs every request to terminal + logs/requests.log
 ├── data/movies.json      the data (12 realistic records)
-├── logs/server.log       created automatically
-├── public/               frontend: index.html, style.css, app.js
+├── logs/requests.log     created automatically
+├── public/               frontend: index.html, style.css, app.js, 404.html
 └── postman_collection.json
 ```
 
@@ -54,13 +54,14 @@ movie-watchlist/
 | GET  | `/api/movies/:id` | 200 one movie · 404 not found · 400 bad id |
 | POST | `/api/movies` | 201 created (+ `Location` header) · 400 invalid data / bad JSON |
 | other method on `/api/movies...` | | 405 with `Allow` header |
-| unknown URL | | 404 |
-| unexpected error | | 500 `Internal server error` (details only in log) |
+| unknown `/api/...` URL | | 404, JSON error |
+| any other unknown URL | | 404, simple HTML "Not Found" page |
+| unexpected error | | 500 `Internal Server Error` (details only in the terminal and the log) |
 
-All errors have one format:
+All JSON errors have one format:
 
 ```json
-{ "error": { "status": 404, "message": "Movie with id 99 not found" } }
+{ "error": "Movie with id 99 not found" }
 ```
 
 ## Example

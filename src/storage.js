@@ -9,8 +9,11 @@ export async function readMovies() {
     const text = await readFile(DATA_FILE, 'utf-8');
     return JSON.parse(text);
   } catch (err) {
-    // File does not exist yet -> start with an empty list
-    if (err.code === 'ENOENT') return [];
+    // File does not exist yet -> create it and start with an empty list
+    if (err.code === 'ENOENT') {
+      await writeMovies([]);
+      return [];
+    }
     // Any other problem (broken JSON, no permission) goes up to the server -> 500
     throw new Error(`Cannot read data file: ${err.message}`);
   }

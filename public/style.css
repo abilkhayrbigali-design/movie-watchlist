@@ -133,27 +133,38 @@ h2 {
 .movies h2 { font-size: 44px; }
 .count { font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
 
-/* ---------- Genre filter ---------- */
+/* ---------- Genre filter: radio inputs drawn as round buttons ---------- */
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
+.chip { position: relative; display: block; cursor: pointer; }
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0; /* the real radio stays clickable and keyboard-friendly, we only hide its look */
+  cursor: inherit;
+}
+.chip span {
+  display: flex;
+  align-items: center;
   height: 44px;
   padding: 0 15px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: transparent;
-  color: var(--text);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.chip:hover { border-color: var(--accent); }
-.chip[aria-pressed='true'] {
+.chip:hover span { border-color: var(--accent); }
+.chip input:checked + span {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--accent-ink);
 }
+.chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Movie list: every movie is a ticket ---------- */
 .tickets { display: flex; flex-direction: column; gap: 10px; }
@@ -477,6 +488,9 @@ h2 {
 .json-string { color: var(--text); }
 .json-value { color: var(--accent); }
 
+/* ---------- "Not Found" page (404.html) ---------- */
+.back-link { align-self: flex-start; margin-top: 8px; text-decoration: none; }
+
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid #2a2622; }
 .footer-inner {
@@ -520,7 +534,7 @@ h2 {
     scrollbar-width: none;
   }
   .chips::-webkit-scrollbar { display: none; }
-  .chips li { flex: none; }
+  .chip { flex: none; }
 
   /* Compact ticket: narrow stub, the rating (or "To watch") on the right */
   .tickets { gap: 8px; }

@@ -1,7 +1,7 @@
 // routes.js — decides which code handles each method + URL.
 import { readMovies, getMovieById, addMovie } from './storage.js';
 import { validateMovie } from './validation.js';
-import { sendJson, sendError, readJsonBody, serveStatic } from './http-helpers.js';
+import { sendJson, sendError, sendNotFoundPage, readJsonBody, serveStatic } from './http-helpers.js';
 
 // GET /api/movies and GET /api/movies?genre=Drama
 async function listMovies(res, searchParams) {
@@ -72,7 +72,7 @@ export async function handleRequest(req, res) {
   if (method === 'GET') {
     const served = await serveStatic(res, pathname);
     if (served) return;
-    return sendError(res, 404, `Page ${pathname} not found`);
   }
-  return sendError(res, 405, `Method ${method} is not allowed on ${pathname}`, { Allow: 'GET' });
+  // Any other path that is not an API route: simple HTML "Not Found" page
+  return sendNotFoundPage(res);
 }

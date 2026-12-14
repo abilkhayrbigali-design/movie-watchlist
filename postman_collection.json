@@ -13,8 +13,10 @@
     { "name": "Movie by bad id (400)", "request": { "method": "GET", "url": "{{base}}/api/movies/abc" } },
     { "name": "Add movie (201)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"The Matrix\",\n  \"year\": 1999,\n  \"genre\": \"Sci-Fi\",\n  \"watched\": true,\n  \"myRating\": 9\n}" }, "url": "{{base}}/api/movies" } },
     { "name": "Add movie - invalid data (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"year\": \"abc\",\n  \"genre\": \"Drama\",\n  \"watched\": true,\n  \"myRating\": 15\n}" }, "url": "{{base}}/api/movies" } },
+    { "name": "Add movie - missing field (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Arrival\",\n  \"genre\": \"Sci-Fi\",\n  \"watched\": false\n}" }, "url": "{{base}}/api/movies" } },
     { "name": "Add movie - broken JSON (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{ \"title\": \"Oops\" " }, "url": "{{base}}/api/movies" } },
     { "name": "Wrong method (405)", "request": { "method": "DELETE", "url": "{{base}}/api/movies/1" } },
-    { "name": "Unknown route (404)", "request": { "method": "GET", "url": "{{base}}/api/actors" } }
+    { "name": "Unknown API route (404 JSON)", "request": { "method": "GET", "url": "{{base}}/api/actors" } },
+    { "name": "Unknown page (404 HTML)", "request": { "method": "GET", "url": "{{base}}/no-such-page" } }
   ]
 }

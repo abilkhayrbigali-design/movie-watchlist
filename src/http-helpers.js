@@ -9,10 +9,22 @@ export function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-// All errors have the same shape: { error: { status, message } }
+// All JSON errors have the same shape: { "error": "message" }
 export function sendError(res, status, message, extraHeaders = {}) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', ...extraHeaders });
-  res.end(JSON.stringify({ error: { status, message } }));
+  res.end(JSON.stringify({ error: message }));
+}
+
+// Unknown page (not an API route): a simple HTML "Not Found" page with status 404.
+export async function sendNotFoundPage(res) {
+  let html = '<h1>404 Not Found</h1>';
+  try {
+    html = await readFile(path.join(PUBLIC_DIR, '404.html'), 'utf-8');
+  } catch {
+    // 404.html is missing: the short text above is sent instead
+  }
+  res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+  res.end(html);
 }
 
 // Error class for "the client sent something wrong" (-> 400)

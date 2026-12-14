@@ -1,4 +1,4 @@
-// logger.js — logs every request to the terminal AND to logs/server.log.
+// logger.js — logs every request to the terminal AND to logs/requests.log.
 import { appendFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { LOG_FILE } from './config.js';

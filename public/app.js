@@ -112,13 +112,16 @@ function renderStats(movies) {
   statEls.avg.textContent = watched.length > 0 ? (sum / watched.length).toFixed(1) : '—';
 }
 
-// Genre buttons above the list + suggestions for the "Genre" field
+// Genre filter above the list (radio inputs drawn as buttons) + suggestions for the "Genre" field
 function renderGenres(genres) {
   if (!genres.includes(currentGenre)) currentGenre = '';
   const options = [{ value: '', label: 'All genres' }, ...genres.map((g) => ({ value: g, label: g }))];
 
   filterEl.innerHTML = options.map((o) => `
-    <li><button type="button" class="chip" data-genre="${escapeHtml(o.value)}" aria-pressed="${o.value === currentGenre}">${escapeHtml(o.label)}</button></li>`).join('');
+    <label class="chip">
+      <input type="radio" name="genre-filter" value="${escapeHtml(o.value)}"${o.value === currentGenre ? ' checked' : ''} />
+      <span>${escapeHtml(o.label)}</span>
+    </label>`).join('');
   genreOptionsEl.innerHTML = genres.map((g) => `<option value="${escapeHtml(g)}">`).join('');
 }
 
@@ -141,14 +144,9 @@ async function loadSummary() {
   renderGenres([...new Set(movies.map((m) => m.genre))].sort());
 }
 
-// Click on a genre button -> show only that genre
-filterEl.addEventListener('click', (event) => {
-  const chip = event.target.closest('.chip');
-  if (!chip) return;
-  currentGenre = chip.dataset.genre;
-  for (const other of filterEl.querySelectorAll('.chip')) {
-    other.setAttribute('aria-pressed', String(other === chip));
-  }
+// Pick a genre -> ask the server only for that genre (?genre=...)
+filterEl.addEventListener('change', (event) => {
+  currentGenre = event.target.value;
   loadMovies();
 });
 
@@ -199,8 +197,8 @@ form.addEventListener('submit', async (event) => {
     await loadSummary();
     await loadMovies();
   } else {
-    // Server sends { error: { status, message } }
-    showMessage('error', `Error ${data.error.status}: ${data.error.message}`);
+    // Server sends { "error": "message" }
+    showMessage('error', `Error ${res.status}: ${data.error}`);
   }
 });
 

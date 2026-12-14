@@ -11,5 +11,5 @@ export const ROOT_DIR = path.join(__dirname, '..');
 
 export const PORT = Number(process.env.PORT) || 3000;
 export const DATA_FILE = path.join(ROOT_DIR, 'data', 'movies.json');
-export const LOG_FILE = path.join(ROOT_DIR, 'logs', 'server.log');
+export const LOG_FILE = path.join(ROOT_DIR, 'logs', 'requests.log');
 export const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
