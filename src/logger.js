@@ -25,8 +25,8 @@ export function logRequest(req, res) {
   });
 }
 
-// Server-side errors: full details go to the log, never to the client.
+// Server-side errors: full details are printed only in the terminal, never sent to the client.
 export function logError(err) {
   const time = new Date().toISOString();
-  writeLine(`[${time}] ERROR ${err.stack || err.message}`);
+  console.error(`[${time}] ERROR`, err.stack || err.message);
 }

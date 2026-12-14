@@ -19,13 +19,11 @@ async function listMovies(res, searchParams) {
 
 // GET /api/movies/:id
 async function getOneMovie(res, idText) {
+  // Our ids are numbers. "abc" can never match a movie, so it is also 404 (as the brief's table says).
   const id = Number(idText);
-  if (!Number.isInteger(id) || id <= 0) {
-    return sendError(res, 400, 'id must be a positive whole number');
-  }
-  const movie = await getMovieById(id);
+  const movie = Number.isInteger(id) ? await getMovieById(id) : undefined;
   if (!movie) {
-    return sendError(res, 404, `Movie with id ${id} not found`);
+    return sendError(res, 404, `Movie with id ${idText} not found`);
   }
   return sendJson(res, 200, movie);
 }
@@ -64,7 +62,7 @@ export async function handleRequest(req, res) {
   }
 
   // Unknown API route
-  if (pathname.startsWith('/api')) {
+  if (pathname === '/api' || pathname.startsWith('/api/')) {
     return sendError(res, 404, `Route ${method} ${pathname} not found`);
   }
 

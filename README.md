@@ -51,12 +51,12 @@ movie-watchlist/
 | GET  | `/` | HTML page (text/html) |
 | GET  | `/api/movies` | 200, all movies |
 | GET  | `/api/movies?genre=Drama` | 200, movies of that genre (case-insensitive) |
-| GET  | `/api/movies/:id` | 200 one movie · 404 not found · 400 bad id |
+| GET  | `/api/movies/:id` | 200 one movie · 404 not found (also for a non-number id) |
 | POST | `/api/movies` | 201 created (+ `Location` header) · 400 invalid data / bad JSON |
 | other method on `/api/movies...` | | 405 with `Allow` header |
 | unknown `/api/...` URL | | 404, JSON error |
 | any other unknown URL | | 404, simple HTML "Not Found" page |
-| unexpected error | | 500 `Internal Server Error` (details only in the terminal and the log) |
+| unexpected error | | 500 `Internal Server Error` (details only in the terminal) |
 
 All JSON errors have one format:
 
