@@ -15,7 +15,7 @@ const server = http.createServer(async (req, res) => {
     if (err.status === 400) {
       return sendError(res, 400, err.message);
     }
-    // Unexpected errors: full details only in our log, short message to client
+    // Unexpected errors: full details only in the terminal, short message to client
     logError(err);
     if (!res.headersSent) {
       sendError(res, 500, 'Internal Server Error');
